@@ -1,86 +1,39 @@
-# SO Final CI/CD
+# Cross-platform CI/CD | Node.js & GitHub Actions
 
-[![CI Pipeline](https://github.com/andresedu1996/so-final-ci-cd/actions/workflows/ci-pipeline.yml/badge.svg)](https://github.com/andresedu1996/so-final-ci-cd/actions/workflows/ci-pipeline.yml)
-[![Security Scan](https://github.com/andresedu1996/so-final-ci-cd/actions/workflows/security-scan.yml/badge.svg)](https://github.com/andresedu1996/so-final-ci-cd/actions/workflows/security-scan.yml)
-[![Release](https://github.com/andresedu1996/so-final-ci-cd/actions/workflows/release.yml/badge.svg)](https://github.com/andresedu1996/so-final-ci-cd/actions/workflows/release.yml)
-[![Deploy to Vercel](https://github.com/andresedu1996/so-final-ci-cd/actions/workflows/deploy-vercel.yml/badge.svg)](https://github.com/andresedu1996/so-final-ci-cd/actions/workflows/deploy-vercel.yml)
+Academic operating systems project demonstrating automated quality checks, multi-platform builds, dependency scanning, releases and deployment.
 
-Proyecto final de la asignatura de Sistemas Operativos. Integra CI/CD, runners multi-plataforma, gestión de procesos, sistema de archivos, contenedores, deploy continuo y seguridad de dependencias. La aplicación se despliega automáticamente en Vercel mediante GitHub Actions.
+## Architecture
 
-## 1. Descripción
-Aplicación **Node.js + Express** que:
-- Expone rutas `/`, `/info` y `/env`
-- Muestra información del sistema operativo y entorno de ejecución
-- Genera logs y archivos en el sistema de archivos
-- Incluye tests unitarios con Jest y Supertest
-- Se ejecuta en matriz de 3 SO en CI/CD: Ubuntu, Windows y macOS
+- Node.js and Express application exposing `/`, `/info` and `/env` for system and runtime information.
+- `src/app.js`, `src/server.js`, `src/logger.js`: application, server and file logging.
+- `__tests__/`: Jest and Supertest checks.
+- `.github/workflows/`: CI, security scan, release and deployment workflows.
 
-Incluye un pipeline completo con:
-- CI multi-plataforma
-- Security Scan
-- Releases automáticos por tags
-- Deploy automático a producción en Vercel
-- Rollback usando `git_ref`
+## Getting started
 
-## 2. Instrucciones de ejecución local
-1) Instalar dependencias  
 ```bash
-npm install
-```
-2) Ejecutar la aplicación  
-```bash
+npm ci
 npm start
-```
-Abrir en: http://localhost:3000
-
-3) Ejecutar tests  
-```bash
+# open http://localhost:3000
 npm test
-```
-Cobertura:  
-```bash
 npm run test:coverage
 ```
 
-## 3. Estructura del proyecto
-```
-so-final-ci-cd/
-├─ src/
-│  ├─ app.js          # Lógica de la app
-│  ├─ server.js       # Servidor Express
-│  └─ logger.js       # Logs en sistema de archivos
-├─ logs/
-├─ __tests__/         # Pruebas unitarias
-├─ .github/workflows/ # Pipelines CI/CD
-│  ├─ ci-pipeline.yml
-│  ├─ security-scan.yml
-│  ├─ release.yml
-│  └─ deploy-vercel.yml
-├─ package.json
-└─ README.md
-```
+## Automation and reports
 
-## 4. Endpoints principales
-| Ruta | Descripción |
+| Workflow | Purpose |
 | --- | --- |
-| `/` | Muestra info del sistema (SO, CPU, Node, hostname) |
-| `/info` | Devuelve info del sistema en JSON |
-| `/env` | Devuelve variables de entorno como `NODE_ENV` y `VERSION` |
+| [CI pipeline](actions/workflows/ci-pipeline.yml) | Ubuntu, Windows and macOS; Node 18/20 matrix; tests, coverage and artifacts |
+| [Security scan](actions/workflows/security-scan.yml) | npm audit and OS-specific permission checks |
+| [Release](actions/workflows/release.yml) | Tag-based releases and distribution artifacts |
+| [Vercel deployment](actions/workflows/deploy-vercel.yml) | Deployment configuration and git-ref-based rollback |
 
-## 5. Workflows explicados
-- **CI Pipeline (`ci-pipeline.yml`)**: matriz `ubuntu-latest`, `windows-latest`, `macos-latest`; instala dependencias específicas por OS; corre tests; genera cobertura y sube artifacts; garantiza compatibilidad en 3 SO.
-- **Security Scan (`security-scan.yml`)**: `npm audit`; revisión de permisos (`ls -l` en Linux/macOS, `icacls` en Windows); genera artifact JSON.
-- **Release automático (`release.yml`)**: se ejecuta con tags `vX.Y.Z`; corre tests, crea `dist`, genera un Release en GitHub y sube artefactos.
-- **Deploy automático (`deploy-vercel.yml`)**: deploy a producción con `VERCEL_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_ORG_ID`; rollback vía `git_ref` (sha o tag).
+See the [Actions history](../../actions) for actual run status and available artifacts. A configured workflow is not evidence that every build or deployment succeeds.
 
-## 6. Conceptos de SO aplicados
-Runners como VMs efímeras, procesos en segundo plano y Node, sistema de archivos (logs, temporales), variables de entorno, permisos (POSIX vs ACL), contenedores (fases previas).
+## Operating system concepts
 
-## 7. Despliegue
-Producción (Vercel): `<coloca aquí tu URL de producción>`
+Ephemeral runners, processes, file systems, runtime environment variables, POSIX permissions and Windows ACLs.
 
-## 8. Contribución
-Pull requests son bienvenidos para revisión.
+## Configuration
 
-## 9. Autor
-Andrés López Alfaro — Proyecto final de Sistemas Operativos (Pipeline CI/CD multi-plataforma).
+Deployment requires authorized Vercel credentials configured as repository secrets. Never commit secrets. The original project is an academic demonstration, not a production service; deployment availability has not been verified.
